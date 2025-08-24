@@ -1,0 +1,27 @@
+using System;
+using System.IO;
+
+class Program
+{
+    static void Main()
+    {
+        // File that acts as a marker (proof it already ran once)
+        string marker = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "MyApp_RunOnce.flag");
+
+        if (File.Exists(marker))
+        {
+            // Program has already been run once -> exit immediately
+            Console.WriteLine("This program can only be run once.");
+            System.Threading.Thread.Sleep(2000);
+            return;
+        }
+
+        // First-time run
+        Console.Title = "Warning";
+        Console.WriteLine("Don't download stuff from the internet.");
+        System.Threading.Thread.Sleep(3000);
+
+        // Create the marker file so it won't run again
+        File.WriteAllText(marker, "This program has already been executed.");
+    }
+}
